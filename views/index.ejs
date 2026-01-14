@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+
+    <button onclick="say()">jj</button>
+    <button onclick="bay()">jBBBj</button>
+
+
+    <form action="/register" method="post">
+      <input type="text"  name="name"/>
+      <input type="text" name="email" />
+      <input type="text"  name="password"/>
+      <button type="submit">submit</button>
+    </form>
+  </body>
+  <script>
+    async  function say(params) {
+        const response = await fetch("http://localhost:3000/register", {
+      method: 'POST', // Specify the method
+      headers: {
+        'Content-Type': 'application/json' // Declare the content type
+      },
+      body: JSON.stringify({email:"adhil@gmail.com",password:"adhil@123",name:"adhil"}) // Convert the JavaScript object to a JSON string
+    });
+
+    }
+      async  function bay(params) {
+        const response = await fetch("http://localhost:3000/admin", {
+      method: 'GET', // Specify the method
+      headers: {
+        "Authorization": "Bearer token123",
+  
+        'Content-Type': 'application/json' // Declare the content type
+      },
+      
+    });
+
+    }
+  </script>
+</html>
