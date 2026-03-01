@@ -9,10 +9,17 @@
 
     <button onclick="say()">jj</button>
     <button onclick="bay()">jBBBj</button>
+     <button onclick="Name()">login</button>
 
 
     <form action="/register" method="post">
       <input type="text"  name="name"/>
+      <input type="text" name="email" />
+      <input type="text"  name="password"/>
+      <button type="submit">submit</button>
+    </form>
+        <form action="/login" method="post">
+     
       <input type="text" name="email" />
       <input type="text"  name="password"/>
       <button type="submit">submit</button>
@@ -27,7 +34,27 @@
       },
       body: JSON.stringify({email:"adhil@gmail.com",password:"adhil@123",name:"adhil"}) // Convert the JavaScript object to a JSON string
     });
+     
 
+
+    }
+
+
+    async function Name(params) {
+      // alert("poo")
+          const login = await fetch("http://localhost:3000/login", {
+      method: 'POST', // Specify the method
+      headers: {
+        'Content-Type': 'application/json' // Declare the content type
+      },
+      body: JSON.stringify({email:"adhil@gmail.com",password:"adhil@123"}) // Convert the JavaScript object to a JSON string
+    });
+if (login) {
+  let json=await login.json()
+console.log(json,"is login")
+localStorage.setItem("token",json.token)
+  
+}
     }
       async  function bay(params) {
         const response = await fetch("http://localhost:3000/admin", {
